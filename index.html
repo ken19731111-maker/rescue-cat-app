@@ -953,7 +953,11 @@
                         <p class="font-extrabold text-sm text-stone-800 truncate">${escapeHtml(cat.name)}</p>
                         <p class="text-[11px] text-stone-500">${statusLabel(cat.status)}</p>
                     </div>
-                    <button type="button" onclick="openMyCatMenu('${cat.id}')" class="text-xs bg-white border border-amber-300 text-amber-900 font-bold px-3 py-1.5 rounded-lg whitespace-nowrap">編集</button>
+                    <div class="flex gap-1.5 flex-wrap justify-end">
+                        <button type="button" onclick="currentSelectedCatId='${cat.id}';myCatEditInfo()" class="text-xs bg-amber-600 text-white font-bold px-2.5 py-1.5 rounded-lg whitespace-nowrap">✏️ 情報編集</button>
+                        <button type="button" onclick="currentSelectedCatId='${cat.id}';myCatAddUpdate()" class="text-xs bg-white border border-amber-300 text-amber-900 font-bold px-2.5 py-1.5 rounded-lg whitespace-nowrap">📖 近況報告</button>
+                        <button type="button" onclick="currentSelectedCatId='${cat.id}';deleteCat()" class="text-xs bg-rose-50 border border-rose-200 text-rose-600 font-bold px-2.5 py-1.5 rounded-lg whitespace-nowrap">🗑️ 削除</button>
+                    </div>
                 </div>`).join('');
         }
         window.openMyCatMenu = function(catId) {
