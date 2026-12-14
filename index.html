@@ -1494,7 +1494,7 @@
                 const percent = Math.min(100, Math.round((current / target) * 100));
                 const isFav = favorites.includes(cat.id);
                 const shelterName = orgNameOf(cat);
-                const status = cat.status || 'recruiting';
+                const status = (cat.categories&&cat.categories.length) ? (cat.categories.includes('graduated')?'graduated':cat.categories.includes('trial')?'trial':cat.categories.includes('recruiting')?'recruiting':'oshi') : (cat.status || 'recruiting');
                 
                 const hasVideo = cat.has_video || (cat.video_url && cat.video_url.trim() !== "");
 
@@ -1539,7 +1539,7 @@
                         <div class="p-4 pt-0 space-y-2">
                             <div class="flex gap-2">
                                 <button onclick="openUpdatesModal('${cat.id}', 'updates')" class="flex-1 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold py-2 rounded-xl text-xs transition">📖 近況報告</button>
-                                ${(cat.status==='recruiting'||(cat.categories||[]).includes('recruiting'))?`<button onclick="openUpdatesModal('${cat.id}', 'apply')" class="flex-1 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold py-2 rounded-xl text-xs transition">🏠 里親応募</button>`:''}
+                                ${(((cat.categories||[]).length?(cat.categories||[]).includes('recruiting'):cat.status==='recruiting'))?`<button onclick="openUpdatesModal('${cat.id}', 'apply')" class="flex-1 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold py-2 rounded-xl text-xs transition">🏠 里親応募</button>`:''}
                                 <button onclick="openUpdatesModal('${cat.id}', 'message')" class="flex-1 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold py-2 rounded-xl text-xs transition">💬 掲示板</button>
                             </div>
                             <div class="flex items-center gap-1.5 text-xs">
