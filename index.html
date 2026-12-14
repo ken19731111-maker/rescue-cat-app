@@ -1933,7 +1933,7 @@
             // 通知（LINE/メール）は未実装。通知先は organization_id から取得できる:
             //  - LINE: line_bindings.organization_id -> line_user_id（RLSのためWorker/service role経由）
             //  - メール: organizations.contact_info、または owner_user_id -> auth.users.email（サーバー側のみ）
-            const { error } = await window.supabaseClient.from('adoption_applications').insert([{
+            const { data: appData, error } = await window.supabaseClient.from('adoption_applications').insert([{
                 cat_id: currentSelectedCatId,
                 organization_id: cat ? (cat.organization_id || null) : null,
                 applicant_name: document.getElementById('apply-name').value,
@@ -1942,12 +1942,13 @@
                 housing_type: document.getElementById('apply-housing').value,
                 message: document.getElementById('apply-message').value,
                 status: '未対応'
-            }]);
+            }]).select('id').single();
 
             if (error) {
                 showToast("応募送信エラー: " + error.message, "error");
             } else {
                 showToast("🎉 里親・お見合い応募を受け付けました！");
+                if (appData && appData.id) fetch('https://neko-concierge.ken19731111.workers.dev/notify-application', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ application_id: appData.id }) }).catch(() => {});
                 document.getElementById('applySection').querySelector('form').reset();
                 switchModalTab('updates');
             }
