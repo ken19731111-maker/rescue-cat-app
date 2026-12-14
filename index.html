@@ -851,7 +851,7 @@
         }
 
         // ★ ステータスのコード→日本語ラベル変換
-        const STATUS_LABELS = { recruiting: '募集中', trial: 'トライアル中', adopted: '譲渡決定', graduated: '卒業', hidden: '非公開' };
+        const STATUS_LABELS = { recruiting: '募集中', trial: 'トライアル中', adopted: '譲渡決定', graduated: '卒業', hidden: '非公開', oshi: '推しネコ' };
         function statusLabel(code) { return STATUS_LABELS[code] || '募集中'; }
         // ★ 所属団体名（organizations join から取得）
         function orgNameOf(cat) { return (cat && cat.organizations && cat.organizations.name) || '保護活動者'; }
@@ -905,6 +905,7 @@
             const set = new Set();
             if (cat.status === 'trial') set.add('trial');
             else if (cat.status === 'graduated' || cat.status === 'adopted') set.add('graduated');
+            else if (cat.status === 'oshi') set.add('oshi');
             else set.add('recruiting');
             if (cat.has_video || (cat.video_url && cat.video_url.trim() !== '')) set.add('video');
             if (cat.is_kitten) set.add('kitten');
@@ -913,7 +914,7 @@
         }
         function categoryFields(which, videoUrl) {
             const set = chipState[which];
-            const status = set.has('graduated') ? 'graduated' : set.has('trial') ? 'trial' : 'recruiting';
+            const status = set.has('graduated') ? 'graduated' : set.has('trial') ? 'trial' : set.has('recruiting') ? 'recruiting' : 'oshi';
             return {
                 status: status,
                 has_video: set.has('video') || !!(videoUrl && videoUrl.trim() !== ''),
@@ -1538,7 +1539,7 @@
                         <div class="p-4 pt-0 space-y-2">
                             <div class="flex gap-2">
                                 <button onclick="openUpdatesModal('${cat.id}', 'updates')" class="flex-1 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold py-2 rounded-xl text-xs transition">📖 近況報告</button>
-                                ${(cat.status==='recruiting'||(cat.categories||[]).includes('里親募集中'))?`<button onclick="openUpdatesModal('${cat.id}', 'apply')" class="flex-1 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold py-2 rounded-xl text-xs transition">🏠 里親応募</button>`:''}
+                                ${(cat.status==='recruiting'||(cat.categories||[]).includes('recruiting'))?`<button onclick="openUpdatesModal('${cat.id}', 'apply')" class="flex-1 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold py-2 rounded-xl text-xs transition">🏠 里親応募</button>`:''}
                                 <button onclick="openUpdatesModal('${cat.id}', 'message')" class="flex-1 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold py-2 rounded-xl text-xs transition">💬 掲示板</button>
                             </div>
                             <div class="flex items-center gap-1.5 text-xs">
