@@ -1656,7 +1656,7 @@
                 ...categoryFields('create', videoUrl),
                 created_by: user ? user.id : null
             };
-            const { error } = await catWriteWithFallback(withCategories => {
+            const { data, error } = await catWriteWithFallback(withCategories => {
                 const payload = { ...catPayload };
                 if (!withCategories) delete payload.categories;
                 return window.supabaseClient.from('cats').insert([payload]);
@@ -1791,14 +1791,16 @@
                 updateData.image_url = newImg;
             }
 
-            const { error } = await catWriteWithFallback(withCategories => {
+            const { data, error } = await catWriteWithFallback(withCategories => {
                 const payload = { ...updateData };
                 if (!withCategories) delete payload.categories;
-                return window.supabaseClient.from('cats').update(payload).eq('id', currentSelectedCatId);
+                return window.supabaseClient.from('cats').update(payload).eq('id', currentSelectedCatId).select('id,status,categories');
             });
 
             if (error) {
                 showToast("更新エラー: " + error.message, "error");
+            } else if (!data || !data.length) {
+                showToast("更新できませんでした（権限の問題かもしれません）", "error");
             } else {
                 showToast("✨ ネコちゃんの情報を更新しました！");
                 closeModal('editCatModal');
