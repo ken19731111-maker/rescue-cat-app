@@ -88,41 +88,17 @@
                     </div>
                 </div>
 
-                <!-- ボランティア専用 受信トレイ -->
-                <div class="bg-white/10 rounded-xl p-4 backdrop-blur-sm space-y-3">
-                    <div class="flex justify-between items-center flex-wrap gap-2 border-b border-white/20 pb-2">
-                        <!-- タブボタン -->
-                        <div class="flex gap-2 text-xs">
-                            <button onclick="switchDashboardTab('applications')" id="dashTabAppBtn" class="font-extrabold text-white bg-white/20 px-3 py-1 rounded-lg transition whitespace-nowrap">
-                                <i class="fa-solid fa-inbox"></i> 里親応募 <span id="appCountBadge" class="bg-white text-amber-800 text-[10px] px-1.5 py-0.2 rounded-full font-black">0件</span>
-                            </button>
-                            <button onclick="switchDashboardTab('messages')" id="dashTabMsgBtn" class="font-bold text-white/70 hover:text-white px-3 py-1 rounded-lg transition whitespace-nowrap">
-                                <i class="fa-solid fa-lock"></i> メッセージ <span id="privMsgCountBadge" class="bg-white/30 text-white text-[10px] px-1.5 py-0.2 rounded-full font-black">0件</span>
-                            </button>
-                        </div>
-
-                        <!-- アクションボタン -->
-                        <div class="flex items-center gap-1.5">
-                            <button onclick="openVolunteerPayoutModal()" class="text-[11px] bg-amber-600 hover:bg-amber-700 text-white px-2.5 py-1 rounded transition font-bold flex items-center gap-1 whitespace-nowrap">
-                                <i class="fa-solid fa-yen-sign"></i> 支援金を申請
-                            </button>
-                            <button onclick="openManualModal()" class="text-[11px] bg-white/20 hover:bg-white/30 text-white px-2.5 py-1 rounded transition font-bold whitespace-nowrap">
-                                <i class="fa-solid fa-book-open"></i> マニュアル
-                            </button>
-                            <button onclick="refreshDashboardData()" class="text-[11px] bg-white/20 hover:bg-white/30 text-white px-2.5 py-1 rounded transition font-bold whitespace-nowrap">
-                                <i class="fa-solid fa-rotate"></i> 更新
-                            </button>
-                        </div>
-                    </div>
-                    
-                    <!-- 里親応募リスト（デフォルト表示） -->
-                    <div id="volunteerApplicationsList" class="space-y-2 max-h-60 overflow-y-auto pr-1">
-                        <p class="text-xs text-white/70 text-center py-2">応募データを読み込んでいます...</p>
-                    </div>
-
-                    <!-- 非公開メッセージリスト（初期は非表示） -->
-                    <div id="volunteerPrivMsgList" class="space-y-2 max-h-60 overflow-y-auto pr-1 hidden">
-                        <p class="text-xs text-white/70 text-center py-2">非公開メッセージデータを読み込んでいます...</p>
+                <div class="bg-white/10 rounded-xl p-4 backdrop-blur-sm">
+                    <div class="flex justify-end items-center flex-wrap gap-2">
+                        <button onclick="openVolunteerPayoutModal()" class="text-[11px] bg-amber-600 hover:bg-amber-700 text-white px-2.5 py-1 rounded transition font-bold flex items-center gap-1 whitespace-nowrap">
+                            <i class="fa-solid fa-yen-sign"></i> 支援金を申請
+                        </button>
+                        <button onclick="openManualModal()" class="text-[11px] bg-white/20 hover:bg-white/30 text-white px-2.5 py-1 rounded transition font-bold whitespace-nowrap">
+                            <i class="fa-solid fa-book-open"></i> マニュアル
+                        </button>
+                        <button onclick="refreshDashboardData()" class="text-[11px] bg-white/20 hover:bg-white/30 text-white px-2.5 py-1 rounded transition font-bold whitespace-nowrap">
+                            <i class="fa-solid fa-rotate"></i> 更新
+                        </button>
                     </div>
                 </div>
             </div>
@@ -146,11 +122,15 @@
                         <label class="block text-stone-600 mb-1">タイトル <span class="text-rose-500">*</span></label>
                         <input type="text" id="news-title" required placeholder="例: 今月の譲渡会開催のお知らせ" class="w-full border border-stone-300 rounded p-2 bg-white outline-none">
                     </div>
-                    <div>
+                    <div id="news-shelter-wrap" class="hidden">
                         <label class="block text-stone-600 mb-1">団体名・執筆者名 <span class="text-rose-500">*</span></label>
                         <select id="news-shelter" class="w-full border border-stone-300 rounded p-2 bg-white outline-none">
                             <option value="">🌐 全体向け（団体を指定しない）</option>
                         </select>
+                    </div>
+                    <div id="news-shelter-fixed-wrap">
+                        <label class="block text-stone-600 mb-1">団体名・執筆者名</label>
+                        <p id="news-shelter-fixed" class="w-full border border-stone-200 rounded p-2 bg-stone-100 font-bold">（ログイン団体）</p>
                     </div>
                     <div>
                         <label class="block text-stone-600 mb-1">カテゴリ</label>
@@ -187,7 +167,7 @@
             <div class="flex justify-between items-center border-b pb-2 flex-wrap gap-2">
                 <div class="flex items-center gap-2 flex-wrap">
                     <h3 class="font-extrabold text-amber-900 text-base flex items-center gap-2">
-                        <span>🐾 管理者メニュー：新しい保護ネコちゃんを登録</span>
+                        <span>🐾 管理者メニュー</span>
                     </h3>
                     <button type="button" onclick="openManualModal()" class="text-xs bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold px-2.5 py-1 rounded-lg border border-amber-300 transition flex items-center gap-1 whitespace-nowrap">
                         <i class="fa-solid fa-book-open"></i> 📖 運用マニュアルを見る
@@ -196,20 +176,31 @@
                 <span class="text-xs bg-amber-100 text-amber-800 font-bold px-2.5 py-1 rounded-full whitespace-nowrap">ボランティア認証済</span>
             </div>
 
-            <form id="addCatForm" onsubmit="handleCreateCat(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-medium">
+            <div>
+                <p id="myOrgName" class="font-extrabold text-amber-900 text-sm"></p>
+                <h4 class="font-bold text-stone-700 text-sm mt-2">うちの猫たち</h4>
+                <div id="myCatsList" class="space-y-2 mt-2"></div>
+                <div id="myCatMenu" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-3 mt-3 space-y-2 text-xs">
+                    <p id="myCatMenuName" class="font-extrabold text-amber-900"></p>
+                    <div class="flex gap-2 flex-wrap">
+                        <button type="button" onclick="myCatEditInfo()" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-3 py-1.5 rounded-lg">✏️ 情報編集</button>
+                        <button type="button" onclick="myCatAddUpdate()" class="bg-white border border-amber-300 text-amber-900 font-bold px-3 py-1.5 rounded-lg">📖 近況報告</button>
+                        <button type="button" onclick="deleteCat()" class="bg-rose-50 border border-rose-200 text-rose-600 font-bold px-3 py-1.5 rounded-lg">🗑️ 削除</button>
+                    </div>
+                </div>
+                <button type="button" onclick="toggleAddCatForm()" class="w-full mt-3 bg-gradient-to-r from-amber-500 to-rose-400 hover:opacity-90 text-white font-extrabold py-2.5 rounded-xl shadow transition text-sm">＋ 新しい保護ネコちゃんを登録</button>
+            </div>
+
+            <form id="addCatForm" onsubmit="handleCreateCat(event)" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-medium">
                 <div>
                     <label class="block text-stone-600 mb-1">ネコちゃんの名前 <span class="text-rose-500">*</span></label>
                     <input type="text" id="cat-name" required placeholder="例: たまちゃん" class="w-full border border-stone-300 rounded-lg p-2 focus:ring-2 focus:ring-amber-500 outline-none">
                 </div>
-                <div>
-                    <label class="block text-stone-600 mb-1">所属団体・グループ名 <span class="text-rose-500">*</span></label>
-                    <select id="cat-shelter" required onchange="toggleNewOrgInput('cat-shelter', 'cat-new-shelter-wrap', 'cat-new-shelter')" class="w-full border border-stone-300 rounded-lg p-2 focus:ring-2 focus:ring-amber-500 outline-none bg-white">
-                        <option value="">団体を選択してください</option>
-                    </select>
-                    <div id="cat-new-shelter-wrap" class="hidden mt-2">
-                        <input type="text" id="cat-new-shelter" placeholder="新しい団体名を入力（例: ねこハウス）" class="w-full border border-amber-400 rounded-lg p-2 focus:ring-2 focus:ring-amber-500 outline-none bg-amber-50">
-                        <p class="text-[10px] text-stone-500 mt-1">※ 入力した団体名で仮登録され、その猫と紐づきます。住所などの詳細は後から RescueOps / にゃんボックス で追加できます。</p>
-                    </div>
+                <input type="hidden" id="cat-shelter">
+                <div id="cat-new-shelter-wrap" class="hidden">
+                    <label class="block text-stone-600 mb-1">団体名 <span class="text-rose-500">*</span></label>
+                    <input type="text" id="cat-new-shelter" placeholder="団体名を入力（例: ねこハウス）" class="w-full border border-amber-400 rounded-lg p-2 focus:ring-2 focus:ring-amber-500 outline-none bg-amber-50">
+                    <p class="text-[10px] text-stone-500 mt-1">※ まだ団体登録がないため、入力した団体名で登録され、その猫と紐づきます。住所などの詳細は後から RescueOps / にゃんボックス で追加できます。</p>
                 </div>
                 <div>
                     <label class="block text-stone-600 mb-1">年齢・推定月齢</label>
@@ -219,13 +210,9 @@
                     <label class="block text-stone-600 mb-1">支援目標金額 (円)</label>
                     <input type="number" id="cat-target" placeholder="20000" value="20000" class="w-full border border-stone-300 rounded-lg p-2 focus:ring-2 focus:ring-amber-500 outline-none">
                 </div>
-                <div>
-                    <label class="block text-stone-600 mb-1">里親ステータス</label>
-                    <select id="cat-status" class="w-full border border-stone-300 rounded-lg p-2 focus:ring-2 focus:ring-amber-500 outline-none bg-white">
-                        <option value="recruiting">🏠 里親・推し活 募集中</option>
-                        <option value="trial">🐾 トライアル中</option>
-                        <option value="adopted">🎉 正式譲渡決定</option>
-                    </select>
+                <div class="md:col-span-2">
+                    <label class="block text-stone-600 mb-1">カテゴリー（複数選べます）</label>
+                    <div id="cat-category-chips" class="flex flex-wrap gap-1.5"></div>
                 </div>
                 <div>
                     <label class="block text-stone-600 mb-1">写真選択 (自動圧縮) <span class="text-rose-500">*</span></label>
@@ -240,20 +227,6 @@
                 <div class="md:col-span-2">
                     <label class="block text-stone-600 mb-1">保護主からのメッセージ・紹介文</label>
                     <textarea id="cat-message" rows="2" placeholder="ネコちゃんの性格や保護された経緯など" class="w-full border border-stone-300 rounded-lg p-2 focus:ring-2 focus:ring-amber-500 outline-none"></textarea>
-                </div>
-                <div class="flex items-center space-x-6 md:col-span-2 py-1 flex-wrap gap-y-2">
-                    <label class="flex items-center space-x-1.5 cursor-pointer whitespace-nowrap">
-                        <input type="checkbox" id="cat-has-video" class="rounded text-amber-600 focus:ring-amber-500">
-                        <span>🎥 SNS・動画あり</span>
-                    </label>
-                    <label class="flex items-center space-x-1.5 cursor-pointer whitespace-nowrap">
-                        <input type="checkbox" id="cat-is-kitten" class="rounded text-amber-600 focus:ring-amber-500">
-                        <span>🐱 子ネコ</span>
-                    </label>
-                    <label class="flex items-center space-x-1.5 cursor-pointer whitespace-nowrap">
-                        <input type="checkbox" id="cat-is-urgent" class="rounded text-rose-600 focus:ring-amber-500">
-                        <span class="text-rose-600 font-bold">🚨 緊急支援が必要</span>
-                    </label>
                 </div>
                 <div class="md:col-span-2">
                     <button type="submit" id="submitCatBtn" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-extrabold py-2.5 rounded-xl shadow transition">
@@ -296,12 +269,15 @@
     <!-- モーダル: 詳細・近況報告・動画表示 -->
     <div id="updatesModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white w-full max-w-lg rounded-2xl p-6 shadow-xl space-y-5 max-h-[90vh] overflow-y-auto">
-            <div class="flex justify-between items-center border-b pb-3">
-                <div>
+            <div class="flex justify-between items-center border-b pb-3 sticky top-0 bg-white z-10">
+                <div class="flex items-center gap-3">
+                    <img id="modalCatImage" alt="" class="w-14 h-14 rounded-xl object-cover bg-amber-50">
+                    <div>
                     <h3 id="modalCatName" class="font-bold text-lg text-stone-800">たまちゃんの詳細</h3>
                     <div class="flex items-center gap-2 mt-0.5">
                         <p class="text-xs text-amber-800 font-medium" id="modalCatShelter">〇〇保護ネコの会</p>
                         <span id="modalCatStatusBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">募集中</span>
+                    </div>
                     </div>
                 </div>
                 <button onclick="closeModal('updatesModal')" class="text-stone-400 hover:text-stone-600"><i class="fa-solid fa-xmark text-xl"></i></button>
@@ -324,6 +300,7 @@
                             <option value="recruiting">募集中</option>
                             <option value="trial">トライアル中</option>
                             <option value="adopted">譲渡決定</option>
+                            <option value="graduated">卒業</option>
                         </select>
                         <button onclick="updateCatStatus()" class="bg-stone-800 text-white px-3 py-1 rounded font-bold hover:bg-stone-700 whitespace-nowrap">更新</button>
                     </div>
@@ -372,7 +349,7 @@
             <!-- タブ切り替え（近況報告・非公開メッセージ・里親応募） -->
             <div class="flex border-b border-stone-200 text-xs font-bold text-center">
                 <button onclick="switchModalTab('updates')" id="modalTabUpdates" class="flex-1 pb-2 border-b-2 border-amber-600 text-amber-900 whitespace-nowrap">📖 近況報告</button>
-                <button onclick="switchModalTab('message')" id="modalTabMessage" class="flex-1 pb-2 border-b-2 border-transparent text-stone-400 whitespace-nowrap">💌 保護主・保護団体に送る</button>
+                <button onclick="switchModalTab('message')" id="modalTabMessage" class="flex-1 pb-2 border-b-2 border-transparent text-stone-400 whitespace-nowrap">💬 掲示板（コメント）</button>
                 <button onclick="switchModalTab('apply')" id="modalTabApply" class="flex-1 pb-2 border-b-2 border-transparent text-stone-400 whitespace-nowrap">🏠 里親・お見合い応募</button>
             </div>
 
@@ -381,25 +358,23 @@
                 <p class="text-xs text-stone-400 text-center py-4">読み込み中...</p>
             </div>
 
-            <!-- 非公開メッセージ送信フォーム -->
+            <!-- 掲示板（名前＋コメントのみ） -->
             <div id="messageSection" class="space-y-4 hidden">
-                <form onsubmit="handleCreatePrivateMessage(event)" class="bg-amber-50/60 p-4 rounded-xl border border-amber-200 space-y-3 text-xs">
-                    <p class="font-extrabold text-amber-900">💌 保護主・保護団体へのメッセージ送信</p>
-                    <p class="text-[11px] text-stone-600">このメッセージは一般公開されず、保護主・保護団体の管理画面でのみ確認できます。</p>
+                <div id="commentsList" class="space-y-2">
+                    <p class="text-xs text-stone-400 text-center py-4">読み込み中...</p>
+                </div>
+                <form onsubmit="handleCreateComment(event)" class="bg-amber-50/60 p-4 rounded-xl border border-amber-200 space-y-3 text-xs">
+                    <p class="font-extrabold text-amber-900">💬 この子に応援コメントを残す</p>
                     <div>
                         <label class="block text-stone-600 mb-1">お名前 <span class="text-rose-500">*</span></label>
-                        <input type="text" id="priv-msg-name" required placeholder="応援者 太郎" class="w-full border border-stone-300 rounded p-2 bg-white outline-none">
+                        <input type="text" id="priv-msg-name" required maxlength="50" placeholder="応援者 太郎" class="w-full border border-stone-300 rounded p-2 bg-white outline-none">
                     </div>
                     <div>
-                        <label class="block text-stone-600 mb-1">ご連絡先メールアドレス <span class="text-rose-500">*</span></label>
-                        <input type="email" id="priv-msg-email" required placeholder="example@email.com" class="w-full border border-stone-300 rounded p-2 bg-white outline-none">
-                    </div>
-                    <div>
-                        <label class="block text-stone-600 mb-1">メッセージ内容 <span class="text-rose-500">*</span></label>
-                        <textarea id="priv-msg-content" rows="3" required placeholder="この子について質問があります、応援しています等..." class="w-full border border-stone-300 rounded p-2 bg-white outline-none"></textarea>
+                        <label class="block text-stone-600 mb-1">コメント <span class="text-rose-500">*</span></label>
+                        <textarea id="priv-msg-content" rows="3" required maxlength="1000" placeholder="応援しています！等..." class="w-full border border-stone-300 rounded p-2 bg-white outline-none"></textarea>
                     </div>
                     <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-extrabold py-2.5 rounded-lg shadow transition">
-                        🔒 管理画面にひそやかに送信する
+                        💬 掲示板に投稿する
                     </button>
                 </form>
             </div>
@@ -456,16 +431,11 @@
                     <label class="block text-stone-600 mb-1">ネコちゃんの名前 <span class="text-rose-500">*</span></label>
                     <input type="text" id="edit-cat-name" required class="w-full border border-stone-300 rounded p-2 outline-none">
                 </div>
+                <input type="hidden" id="edit-cat-shelter">
+                <input type="hidden" id="edit-cat-new-org-name">
                 <div>
-                    <label class="block text-stone-600 mb-1">所属団体・グループ名 <span class="text-rose-500">*</span></label>
-                    <select id="edit-cat-shelter" required onchange="toggleNewOrgInput('edit-cat-shelter', 'edit-cat-new-org-wrap')" class="w-full border border-stone-300 rounded p-2 outline-none bg-white">
-                        <option value="">団体を選択してください</option>
-                    </select>
-                </div>
-                <div id="edit-cat-new-org-wrap" class="hidden">
-                    <label class="block text-stone-600 mb-1">新しい団体名を入力</label>
-                    <input type="text" id="edit-cat-new-org-name" placeholder="例: ○○保護猫の会" class="w-full border border-stone-300 rounded p-2 outline-none">
-                    <p class="text-xs text-stone-400 mt-1">入力した団体名は団体リストに仮登録され、次回から選択できるようになります。</p>
+                    <label class="block text-stone-600 mb-1">所属団体・グループ名</label>
+                    <p id="edit-cat-org-name" class="w-full border border-stone-200 rounded p-2 bg-stone-100 font-bold"></p>
                 </div>
                 <div>
                     <label class="block text-stone-600 mb-1">年齢・推定月齢</label>
@@ -506,19 +476,9 @@
                     <label class="block text-stone-600 mb-1">保護主からのメッセージ・紹介文</label>
                     <textarea id="edit-cat-message" rows="3" class="w-full border border-stone-300 rounded p-2 outline-none"></textarea>
                 </div>
-                <div class="flex items-center space-x-6 md:col-span-2 py-1 flex-wrap gap-y-2">
-                    <label class="flex items-center space-x-1.5 cursor-pointer">
-                        <input type="checkbox" id="edit-cat-has-video" class="rounded text-amber-600">
-                        <span>🎥 SNS・動画あり</span>
-                    </label>
-                    <label class="flex items-center space-x-1.5 cursor-pointer">
-                        <input type="checkbox" id="edit-cat-is-kitten" class="rounded text-amber-600">
-                        <span>🐱 子ネコ</span>
-                    </label>
-                    <label class="flex items-center space-x-1.5 cursor-pointer">
-                        <input type="checkbox" id="edit-cat-is-urgent" class="rounded text-amber-600">
-                        <span class="text-rose-600 font-bold">🚨 緊急支援</span>
-                    </label>
+                <div class="md:col-span-2">
+                    <label class="block text-stone-600 mb-1">カテゴリー（複数選べます）</label>
+                    <div id="edit-cat-category-chips" class="flex flex-wrap gap-1.5"></div>
                 </div>
                 <div class="md:col-span-2 pt-2">
                     <button type="submit" id="submitEditCatBtn" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-extrabold py-2.5 rounded-xl shadow transition">
@@ -623,6 +583,10 @@
 </div>
 <div>
 <p class="text-xs text-stone-500 mb-2">支援金額を選択してください（ごはん・医療費になります🐾）</p>
+<div class="flex items-center gap-3 bg-amber-50 border border-amber-200 rounded-xl p-3">
+<img id="tipCatImage" alt="" class="w-14 h-14 rounded-xl object-cover bg-white">
+<p id="tipCatName" class="font-extrabold text-amber-900 text-sm"></p>
+</div>
 <div class="grid grid-cols-3 gap-2 mb-3">
 <button onclick="selectAmount(500, this)" class="tip-preset-btn border border-amber-300 bg-amber-50 rounded-xl py-2 font-bold text-amber-800">500円</button>
 <button onclick="selectAmount(1000, this)" class="tip-preset-btn border border-amber-300 bg-amber-50 rounded-xl py-2 font-bold text-amber-800 active">1,000円</button>
@@ -655,12 +619,12 @@
 </div>
 <form onsubmit="handleVolunteerPayoutSubmit(event)" class="space-y-3 text-xs font-medium">
 <div>
-<label class="block text-stone-600 mb-1">お名前 (ボランティア名) <span class="text-rose-500">*</span></label>
-<input type="text" id="payout-volunteer-name" required placeholder="例: 山田 花子" class="w-full border border-stone-300 rounded-lg p-2.5 outline-none focus:ring-2 focus:ring-amber-500">
+<label class="block text-stone-600 mb-1">団体名 <span class="text-rose-500">*</span></label>
+<input type="text" id="payout-volunteer-name" required readonly placeholder="団体名" class="w-full border border-stone-200 bg-stone-100 font-bold rounded-lg p-2.5 outline-none">
 </div>
 <div>
 <label class="block text-stone-600 mb-1">ご連絡先メールアドレス <span class="text-rose-500">*</span></label>
-<input type="email" id="payout-volunteer-email" required placeholder="example@email.com" class="w-full border border-stone-300 rounded-lg p-2.5 outline-none focus:ring-2 focus:ring-amber-500">
+<input type="email" id="payout-volunteer-email" required readonly placeholder="メールアドレス" class="w-full border border-stone-200 bg-stone-100 font-bold rounded-lg p-2.5 outline-none">
 </div>
 <div class="grid grid-cols-2 gap-3">
 <div>
@@ -850,32 +814,19 @@
 </div>
 
 <div id="auth-section" style="display: none; margin: 20px auto; max-width: 360px; padding: 15px; background: #fff; border: 1px solid #444; border-radius: 8px; text-align: left; color: #333;">
-<div style="display: flex; items-center; justify-content: space-between; margin-bottom: 12px; border-bottom: 1px solid #eee; padding-bottom: 8px;">
-<div style="display: flex; gap: 10px;">
-<button onclick="switchAuthTab('login')" id="tabLoginBtn" style="background: none; border: none; font-weight: bold; color: #3182ce; cursor: pointer; font-size: 0.85rem;">ログイン</button>
-<button onclick="switchAuthTab('signup')" id="tabSignupBtn" style="background: none; border: none; color: #718096; cursor: pointer; font-size: 0.85rem;">新規登録</button>
-</div>
-<button type="button" onclick="openManualModal()" style="background: #fef3c7; color: #78350f; border: 1px solid #fde68a; border-radius: 4px; padding: 2px 8px; font-size: 0.75rem; font-weight: bold; cursor: pointer;">
-📖 運用マニュアル
-</button>
+<div style="display: flex; justify-content: space-between; margin-bottom: 12px; border-bottom: 1px solid #eee; padding-bottom: 8px;">
+<span style="font-weight: bold; font-size: 0.85rem;">ログイン</span>
+<button type="button" onclick="openManualModal()" style="background: #fef3c7; color: #78350f; border: 1px solid #fde68a; border-radius: 4px; padding: 2px 8px; font-size: 0.75rem; font-weight: bold; cursor: pointer;">📖 運用マニュアル</button>
 </div>
 <div id="login-form-container">
-<input type="email" id="login-email" name="email" autocomplete="email" placeholder="メールアドレス" style="width: 100%; padding: 8px; margin-bottom: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;" />
-<input type="password" id="login-password" name="password" autocomplete="current-password" placeholder="パスワード" style="width: 100%; padding: 8px; margin-bottom: 12px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;" />
-<button onclick="handleLogin()" style="width: 100%; padding: 8px; background: #3182ce; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">ログイン</button>
-<button onclick="handleForgotPassword()" style="width: 100%; padding: 4px; margin-top: 6px; background: none; color: #3182ce; border: none; cursor: pointer; font-size: 0.75rem; text-decoration: underline;">パスワードを忘れた方はこちら</button>
-<p style="font-size: 0.72rem; color: #718096; margin-top: 8px; line-height: 1.5;">※ アカウント（メール・パスワード）は4サイト共通です。パスワード保存アプリでは、最初に登録したサイトの保存内容を選んで入力してください。</p>
+<p style="font-size: 0.8rem; color: #555; line-height: 1.6;">ログインが共通ページになりました。パスワードは今まで通りです。</p>
+<button onclick="goCommonLogin()" style="width: 100%; padding: 10px; background: linear-gradient(90deg,#ffb36b,#ff8fab); color: white; border: none; border-radius: 999px; cursor: pointer; font-weight: bold;">RescueCatでログイン</button>
 </div>
 <div id="reset-password-container" style="display: none;">
 <p style="font-weight: bold; margin-bottom: 8px; color: #333;">🔑 新しいパスワードの設定</p>
 <p style="font-size: 0.75rem; color: #666; margin-bottom: 8px;">パスワード再設定用のリンクから開かれました。新しいパスワードを入力してください。</p>
 <input type="password" id="reset-password" name="new-password" autocomplete="new-password" placeholder="新しいパスワード (6文字以上)" style="width: 100%; padding: 8px; margin-bottom: 12px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;" />
 <button onclick="handleResetPassword()" style="width: 100%; padding: 8px; background: #805ad5; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">パスワードを変更する</button>
-</div>
-<div id="signup-form-container" style="display: none;">
-<input type="email" id="signup-email" name="email" autocomplete="email" placeholder="メールアドレス" style="width: 100%; padding: 8px; margin-bottom: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;" />
-<input type="password" id="signup-password" name="password" autocomplete="new-password" placeholder="パスワード (6文字以上)" style="width: 100%; padding: 8px; margin-bottom: 12px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;" />
-<button onclick="handleSignUp()" style="width: 100%; padding: 8px; background: #38a169; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;">新規登録する</button>
 </div>
 <div id="logout-section" style="display: none; text-align: center;">
 <p style="color: #2b6cb0; font-weight: bold; margin-bottom: 10px;">ログイン中 🐾</p>
@@ -911,6 +862,109 @@
         let favorites = JSON.parse(localStorage.getItem('rescue_cat_favorites') || '[]');
         let currentSelectedCatId = null;
         let isLoggedIn = false;
+        let currentUser = null;
+        let myOrg = null;
+        let isAdminUser = false;
+        let commentCounts = {};
+        let newsData = [];
+        let newsShowAll = false;
+
+        function escapeHtml(v) {
+            return String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+        }
+
+        /* カテゴリー（複数選択チップ）
+           保存先: 里親募集中/トライアル中/卒業 -> cats.status（単一値のため優先順位で1つ）
+                   🎥 -> has_video、🐱 -> is_kitten、🚨 -> is_urgent
+                   推しネコ と複数ステータスの同時保持は cats.categories (text[]) が必要
+                   （rescucat-rework-20261214.sql 実行後。未実行時は categories を除いて保存する） */
+        const CAT_CATEGORIES = [
+            { key: 'recruiting', label: '里親募集中' },
+            { key: 'oshi', label: '推しネコ' },
+            { key: 'graduated', label: '卒業' },
+            { key: 'trial', label: 'トライアル中' },
+            { key: 'video', label: '🎥 SNS・動画あり' },
+            { key: 'kitten', label: '🐱 子ネコ' },
+            { key: 'urgent', label: '🚨 緊急支援' }
+        ];
+        const chipState = { create: new Set(['recruiting', 'oshi']), edit: new Set() };
+        function renderCategoryChips(which) {
+            const el = document.getElementById(which === 'create' ? 'cat-category-chips' : 'edit-cat-category-chips');
+            if (!el) return;
+            el.innerHTML = CAT_CATEGORIES.map(c => {
+                const on = chipState[which].has(c.key);
+                return `<button type="button" onclick="toggleCategoryChip('${which}','${c.key}')" class="px-3 py-1.5 rounded-full border text-xs font-bold transition ${on ? 'bg-amber-600 text-white border-amber-600' : 'bg-white text-stone-600 border-stone-300'}">${c.label}</button>`;
+            }).join('');
+        }
+        window.toggleCategoryChip = function(which, key) {
+            chipState[which].has(key) ? chipState[which].delete(key) : chipState[which].add(key);
+            renderCategoryChips(which);
+        };
+        function categoriesFromCat(cat) {
+            if (Array.isArray(cat.categories) && cat.categories.length) return new Set(cat.categories);
+            const set = new Set();
+            if (cat.status === 'trial') set.add('trial');
+            else if (cat.status === 'graduated' || cat.status === 'adopted') set.add('graduated');
+            else set.add('recruiting');
+            if (cat.has_video || (cat.video_url && cat.video_url.trim() !== '')) set.add('video');
+            if (cat.is_kitten) set.add('kitten');
+            if (cat.is_urgent) set.add('urgent');
+            return set;
+        }
+        function categoryFields(which, videoUrl) {
+            const set = chipState[which];
+            const status = set.has('graduated') ? 'graduated' : set.has('trial') ? 'trial' : 'recruiting';
+            return {
+                status: status,
+                has_video: set.has('video') || !!(videoUrl && videoUrl.trim() !== ''),
+                is_kitten: set.has('kitten'),
+                is_urgent: set.has('urgent'),
+                categories: [...set]
+            };
+        }
+        /* categories 列がまだ無いDBでは列を除いて再試行する */
+        async function catWriteWithFallback(run) {
+            let res = await run(true);
+            if (res.error && /categories/.test(res.error.message || '')) res = await run(false);
+            return res;
+        }
+        window.toggleAddCatForm = function() {
+            const form = document.getElementById('addCatForm');
+            form.classList.toggle('hidden');
+            if (!form.classList.contains('hidden')) { renderCategoryChips('create'); form.scrollIntoView({ behavior: 'smooth' }); }
+        };
+        function myCats() {
+            if (!currentUser) return [];
+            if (isAdminUser && !myOrg) return catsData;
+            return catsData.filter(c => (myOrg && c.organization_id === myOrg.id) || c.created_by === currentUser.id);
+        }
+        function renderMyCats() {
+            const list = document.getElementById('myCatsList');
+            const nameEl = document.getElementById('myOrgName');
+            if (nameEl) nameEl.textContent = myOrg ? myOrg.name : (currentUser ? '団体未登録（猫の登録時に団体名を入力してください）' : '');
+            if (!list) return;
+            const mine = myCats();
+            if (!mine.length) { list.innerHTML = '<p class="text-xs text-stone-400">まだ猫が登録されていません。</p>'; return; }
+            list.innerHTML = mine.map(cat => `
+                <div class="flex items-center gap-3 bg-amber-50/60 border border-amber-100 rounded-xl p-2">
+                    <img src="${escapeHtml(cat.image_url || NO_IMAGE_PLACEHOLDER)}" alt="" class="w-12 h-12 rounded-lg object-cover">
+                    <div class="flex-grow min-w-0">
+                        <p class="font-extrabold text-sm text-stone-800 truncate">${escapeHtml(cat.name)}</p>
+                        <p class="text-[11px] text-stone-500">${statusLabel(cat.status)}</p>
+                    </div>
+                    <button type="button" onclick="openMyCatMenu('${cat.id}')" class="text-xs bg-white border border-amber-300 text-amber-900 font-bold px-3 py-1.5 rounded-lg whitespace-nowrap">編集</button>
+                </div>`).join('');
+        }
+        window.openMyCatMenu = function(catId) {
+            currentSelectedCatId = catId;
+            const cat = catsData.find(c => c.id === catId);
+            const menu = document.getElementById('myCatMenu');
+            document.getElementById('myCatMenuName').textContent = cat ? cat.name : '';
+            menu.classList.remove('hidden');
+            menu.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        };
+        window.myCatEditInfo = function() { openEditCatModal(); };
+        window.myCatAddUpdate = function() { if (currentSelectedCatId) openUpdatesModal(currentSelectedCatId); };
 
         /* ================= トースト通知 ================= */
         function showToast(message, type = 'success') {
@@ -942,47 +996,42 @@
             if (error || !data) return;
             organizationsData = data;
 
-            // 投稿系セレクトには「自分の団体」だけを出す（運営adminは全団体）。
-            // 他団体を選ぶとRLSで保存が弾かれるため、選択肢自体を絞る。
             const { data: { user } } = await window.supabaseClient.auth.getUser();
-            const isAdmin = !!(user && user.app_metadata && user.app_metadata.role === 'admin');
+            currentUser = user || null;
+            isAdminUser = !!(user && user.app_metadata && user.app_metadata.role === 'admin');
             const myOrgs = user ? organizationsData.filter(o => o.owner_user_id === user.id) : [];
-            const visibleOrgs = isAdmin ? organizationsData : myOrgs;
-            const canCreateOrg = isAdmin || (user && myOrgs.length === 0);
+            myOrg = myOrgs[0] || null;
 
-            const fill = (selectId, firstOptionHtml, list) => {
-                const sel = document.getElementById(selectId);
-                if (!sel) return;
-                const current = sel.value;
-                sel.innerHTML = firstOptionHtml;
-                list.forEach(org => {
-                    const opt = document.createElement('option');
-                    opt.value = org.id;
-                    opt.textContent = org.name;
-                    sel.appendChild(opt);
-                });
-                if (current) sel.value = current;
-            };
+            // 猫の登録はログイン団体に固定（団体選択セレクトは廃止）。
+            // 団体未登録の人だけ、登録フォームで団体名を入力して仮登録する。
+            const catShelterHidden = document.getElementById('cat-shelter');
+            const newOrgWrap = document.getElementById('cat-new-shelter-wrap');
+            if (catShelterHidden) catShelterHidden.value = myOrg ? myOrg.id : '__new__';
+            if (newOrgWrap) newOrgWrap.classList.toggle('hidden', !!myOrg || !user);
 
-            fill('cat-shelter', '<option value="">団体を選択してください</option>', visibleOrgs);
-            fill('edit-cat-shelter', '<option value="">団体を選択してください</option>', visibleOrgs);
-            fill('news-shelter', '<option value="">🌐 全体向け（団体を指定しない）</option>', visibleOrgs);
-
-            // 猫の登録・編集では「新しい団体名を入力する」も選べるようにする（ログイン時のみ）
-            if (canCreateOrg) {
-              ['cat-shelter', 'edit-cat-shelter'].forEach(selectId => {
-                const sel = document.getElementById(selectId);
-                if (!sel) return;
-                const opt = document.createElement('option');
-                opt.value = '__new__';
-                opt.textContent = '＋ 新しい団体名を入力する';
-                sel.appendChild(opt);
-              });
+            // レポートの団体選択は運営(admin)のみ。他団体は自団体固定。
+            const newsWrap = document.getElementById('news-shelter-wrap');
+            const newsFixedWrap = document.getElementById('news-shelter-fixed-wrap');
+            const newsFixed = document.getElementById('news-shelter-fixed');
+            if (newsWrap) newsWrap.classList.toggle('hidden', !isAdminUser);
+            if (newsFixedWrap) newsFixedWrap.classList.toggle('hidden', isAdminUser);
+            if (newsFixed) newsFixed.textContent = myOrg ? myOrg.name : '（団体未登録）';
+            if (isAdminUser) {
+                const sel = document.getElementById('news-shelter');
+                if (sel) {
+                    const current = sel.value;
+                    sel.innerHTML = '<option value="">🌐 全体向け（団体を指定しない）</option>';
+                    organizationsData.forEach(org => {
+                        const opt = document.createElement('option');
+                        opt.value = org.id;
+                        opt.textContent = org.name;
+                        sel.appendChild(opt);
+                    });
+                    if (current) sel.value = current;
+                }
             }
-
-            const rememberedOrgId = localStorage.getItem('rescue_cat_org_id');
-            const catShelterSel = document.getElementById('cat-shelter');
-            if (rememberedOrgId && catShelterSel) catShelterSel.value = rememberedOrgId;
+            renderMyCats();
+            updateDashboardStats();
         }
 
         /* 「＋ 新しい団体名を入力する」が選ばれたら入力欄を表示する */
@@ -1060,36 +1109,70 @@
             submitBtn.innerText = "✉️ 送信する";
         };
 
-        /* ================= 🐾 非公開ネコ宛てメッセージ送信（inquiries: kind=about_cat） ================= */
-        window.handleCreatePrivateMessage = async function(event) {
+        /* ================= 💬 掲示板コメント（cat_comments: 名前＋コメントのみ） =================
+           旧・非公開メッセージ（inquiries kind=about_cat、メール必須）は廃止。
+           cat_comments は既存テーブル。公開読み書きは RLS 変更SQL
+           （rescucat-rework-20261214.sql）実行後に有効になる。 */
+        async function fetchComments(catId) {
+            const list = document.getElementById('commentsList');
+            if (!list || !window.supabaseClient) return;
+            const { data, error } = await window.supabaseClient
+                .from('cat_comments').select('*').eq('cat_id', catId)
+                .order('created_at', { ascending: false });
+            if (error) {
+                list.innerHTML = '<p class="text-xs text-stone-400 text-center py-4">コメントを読み込めませんでした。</p>';
+                return;
+            }
+            const rows = data || [];
+            commentCounts[catId] = rows.length;
+            if (!rows.length) {
+                list.innerHTML = '<p class="text-xs text-stone-400 text-center py-4">まだコメントがありません。最初の応援をどうぞ🐾</p>';
+                return;
+            }
+            list.innerHTML = rows.map(m => `
+                <div class="bg-amber-50/50 border border-amber-100 rounded-xl p-3 text-xs space-y-1">
+                    <p class="font-bold text-amber-900">${escapeHtml(m.author_name || m.user_name || '応援者')} <span class="text-[10px] text-stone-400 font-normal">${new Date(m.created_at).toLocaleString('ja-JP')}</span></p>
+                    <p class="text-stone-700 whitespace-pre-wrap">${escapeHtml(m.message || '')}</p>
+                </div>`).join('');
+        }
+        async function fetchCommentCounts() {
+            if (!window.supabaseClient) return;
+            const { data, error } = await window.supabaseClient.from('cat_comments').select('cat_id');
+            if (error || !data) return; // RLS未開放時はバッジなしで通常表示
+            commentCounts = {};
+            data.forEach(r => { commentCounts[r.cat_id] = (commentCounts[r.cat_id] || 0) + 1; });
+        }
+        window.handleCreateComment = async function(event) {
             event.preventDefault();
             if (!window.supabaseClient || !currentSelectedCatId) return;
-
-            const cat = catsData.find(c => c.id === currentSelectedCatId);
-
-            const { error } = await window.supabaseClient.from('inquiries').insert([{
-                kind: 'about_cat',
-                cat_id: currentSelectedCatId,
-                organization_id: cat ? (cat.organization_id || null) : null,
-                sender_name: document.getElementById('priv-msg-name').value,
-                sender_email: document.getElementById('priv-msg-email').value,
-                message: document.getElementById('priv-msg-content').value,
-                status: '未対応'
+            const name = document.getElementById('priv-msg-name').value.trim();
+            const message = document.getElementById('priv-msg-content').value.trim();
+            if (!name || !message) return;
+            let { error } = await window.supabaseClient.from('cat_comments').insert([{
+                cat_id: currentSelectedCatId, author_name: name, message: message
             }]);
-
+            if (error && /author_name/.test(error.message || '')) {
+                ({ error } = await window.supabaseClient.from('cat_comments').insert([{
+                    cat_id: currentSelectedCatId, user_name: name, message: message
+                }]));
+            }
             if (error) {
-                showToast("送信エラー: " + error.message, "error");
+                showToast("投稿エラー: " + error.message, "error");
             } else {
-                showToast("🔒 保護主にひそやかなメッセージを送信しました！");
-                document.getElementById('priv-msg-name').value = '';
-                document.getElementById('priv-msg-email').value = '';
+                showToast("💬 応援コメントを投稿しました！");
                 document.getElementById('priv-msg-content').value = '';
-                switchModalTab('updates');
+                await fetchComments(currentSelectedCatId);
             }
         };
 
         /* ================= 支援金申請モーダル ================= */
-        window.openVolunteerPayoutModal = function() {
+        window.openVolunteerPayoutModal = async function() {
+            // 団体名・メールはログイン団体情報から自動入力し変更不可（readonly）
+            if (!myOrg || !currentUser) await loadOrganizations();
+            const nameEl = document.getElementById('payout-volunteer-name');
+            const emailEl = document.getElementById('payout-volunteer-email');
+            if (nameEl) nameEl.value = myOrg ? myOrg.name : '';
+            if (emailEl) emailEl.value = currentUser ? (currentUser.email || '') : '';
             const modal = document.getElementById('volunteerPayoutApplyModal');
             if (modal) modal.classList.remove('hidden');
         };
@@ -1122,10 +1205,12 @@
 
             const { data: { user } } = await window.supabaseClient.auth.getUser();
 
+            if (!myOrg) await loadOrganizations();
             const { error } = await window.supabaseClient.from('payout_requests').insert([{
                 user_id: user ? user.id : null,
-                volunteer_name: document.getElementById('payout-volunteer-name').value,
-                volunteer_email: document.getElementById('payout-volunteer-email').value,
+                organization_id: myOrg ? myOrg.id : null,
+                volunteer_name: myOrg ? myOrg.name : document.getElementById('payout-volunteer-name').value,
+                volunteer_email: user ? (user.email || '') : document.getElementById('payout-volunteer-email').value,
                 requested_amount: reqAmount,
                 final_amount: finalAmt,
                 bank_info: document.getElementById('payout-bank-info').value,
@@ -1387,8 +1472,10 @@
                 return;
             }
             catsData = data || [];
+            await fetchCommentCounts();
             renderCats(catsData);
             renderShelterFilters();
+            renderMyCats();
             updateGlobalMeter();
             updateDashboardStats();
         }
@@ -1437,6 +1524,7 @@
                                 </button>
                             </div>
                             <p class="text-xs text-stone-600 line-clamp-2">「${cat.message || ''}」</p>
+                            ${commentCounts[cat.id] ? `<button onclick="openUpdatesModal('${cat.id}', 'message')" class="text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 px-2.5 py-1 rounded-full">💬 新着メッセージあり（${commentCounts[cat.id]}件）</button>` : ''}
                             <div class="space-y-1">
                                 <div class="flex justify-between text-xs font-bold">
                                     <span class="text-stone-500">推し活支援額</span>
@@ -1448,9 +1536,16 @@
                             </div>
                         </div>
                         <div class="p-4 pt-0 space-y-2">
-                            <button onclick="openUpdatesModal('${cat.id}')" class="w-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold py-2 rounded-xl text-xs transition flex items-center justify-center gap-1">
-                                <i class="fa-solid fa-book-open"></i> 詳細・里親応募・近況を見る
-                            </button>
+                            <div class="flex gap-2">
+                                <button onclick="openUpdatesModal('${cat.id}', 'updates')" class="flex-1 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold py-2 rounded-xl text-xs transition">📖 近況報告</button>
+                                <button onclick="openUpdatesModal('${cat.id}', 'apply')" class="flex-1 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold py-2 rounded-xl text-xs transition">🏠 里親応募</button>
+                            </div>
+                            <div class="flex items-center gap-1.5 text-xs">
+                                <span class="font-bold text-amber-900 whitespace-nowrap"><i class="fa-solid fa-share-nodes"></i> シェア:</span>
+                                <button onclick="shareSNS('twitter', '${cat.id}')" class="bg-stone-900 text-white px-2.5 py-1.5 rounded-lg font-bold hover:bg-black transition"><i class="fa-brands fa-x-twitter"></i> X</button>
+                                <button onclick="shareSNS('line', '${cat.id}')" class="bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg font-bold hover:bg-emerald-700 transition"><i class="fa-brands fa-line"></i> LINE</button>
+                                <button onclick="shareSNS('instagram', '${cat.id}')" class="bg-gradient-to-r from-purple-500 via-pink-500 to-yellow-500 text-white px-2.5 py-1.5 rounded-lg font-bold hover:opacity-90 transition"><i class="fa-brands fa-instagram"></i> Instagram</button>
+                            </div>
                             <button onclick="openTipModal('${cat.id}')" class="w-full bg-amber-500 hover:bg-amber-600 text-white font-bold py-2.5 rounded-xl shadow-sm text-sm transition flex items-center justify-center gap-1">
                                 <span>🐾 推し活で応援する</span>
                             </button>
@@ -1531,7 +1626,6 @@
             const { data: { user } } = await window.supabaseClient.auth.getUser();
 
             const videoUrl = document.getElementById('cat-video-url').value;
-            const hasVideoCheck = document.getElementById('cat-has-video').checked;
             let orgId;
             try {
                 orgId = await resolveOrganizationId('cat-shelter', 'cat-new-shelter');
@@ -1542,21 +1636,29 @@
                 return;
             }
 
-            const { error } = await window.supabaseClient.from('cats').insert([{
+            if (!orgId) {
+                showToast("団体名を入力してください", "error");
+                submitBtn.disabled = false;
+                submitBtn.innerText = "🐾 このネコちゃんを登録・公開する";
+                return;
+            }
+            const catPayload = {
                 name: document.getElementById('cat-name').value,
                 organization_id: orgId,
                 age_text: document.getElementById('cat-age').value,
                 target_amount: parseInt(document.getElementById('cat-target').value) || 20000,
                 current_amount: 0,
-                status: document.getElementById('cat-status').value,
                 image_url: document.getElementById('cat-image-url').value,
                 video_url: videoUrl,
                 message: document.getElementById('cat-message').value,
-                has_video: hasVideoCheck || !!(videoUrl && videoUrl.trim() !== ""),
-                is_kitten: document.getElementById('cat-is-kitten').checked,
-                is_urgent: document.getElementById('cat-is-urgent').checked,
+                ...categoryFields('create', videoUrl),
                 created_by: user ? user.id : null
-            }]);
+            };
+            const { error } = await catWriteWithFallback(withCategories => {
+                const payload = { ...catPayload };
+                if (!withCategories) delete payload.categories;
+                return window.supabaseClient.from('cats').insert([payload]);
+            });
 
             if (error) {
                 showToast("登録エラー: " + error.message, "error");
@@ -1565,26 +1667,24 @@
 
                 showToast("🎉 新しい推しネコちゃんを登録しました！");
                 document.getElementById('addCatForm').reset();
-                document.getElementById('cat-new-shelter-wrap').classList.add('hidden');
+                document.getElementById('addCatForm').classList.add('hidden');
+                chipState.create = new Set(['recruiting', 'oshi']);
                 document.getElementById('compress-status').innerText = "";
-                
-                const rememberedOrgId = localStorage.getItem('rescue_cat_org_id');
-                if (rememberedOrgId) {
-                    document.getElementById('cat-shelter').value = rememberedOrgId;
-                }
-
+                await loadOrganizations();
                 fetchCats();
             }
             submitBtn.disabled = false;
             submitBtn.innerText = "🐾 このネコちゃんを登録・公開する";
         };
 
-        window.openUpdatesModal = async function(catId) {
+        window.openUpdatesModal = async function(catId, initialTab) {
             currentSelectedCatId = catId;
             const cat = catsData.find(c => c.id === catId);
             if (!cat) return;
 
             document.getElementById('modalCatName').innerText = cat.name + ' の詳細・推し活';
+            const modalImg = document.getElementById('modalCatImage');
+            if (modalImg) modalImg.src = cat.image_url || NO_IMAGE_PLACEHOLDER;
             document.getElementById('modalCatShelter').innerText = '🏠 ' + orgNameOf(cat);
             document.getElementById('modalCatStatusBadge').innerText = statusLabel(cat.status);
             document.getElementById('updatesModal').classList.remove('hidden');
@@ -1621,8 +1721,9 @@
                 adminStatusBox.classList.add('hidden');
             }
 
-            switchModalTab('updates');
+            switchModalTab(initialTab || 'updates');
             await fetchUpdates(catId);
+            fetchComments(catId);
         };
 
         window.openEditCatModal = function() {
@@ -1631,8 +1732,10 @@
 
             document.getElementById('edit-cat-name').value = cat.name || '';
             document.getElementById('edit-cat-shelter').value = cat.organization_id || '';
-            document.getElementById('edit-cat-new-org-wrap').classList.add('hidden');
             document.getElementById('edit-cat-new-org-name').value = '';
+            document.getElementById('edit-cat-org-name').textContent = orgNameOf(cat);
+            chipState.edit = categoriesFromCat(cat);
+            renderCategoryChips('edit');
             document.getElementById('edit-cat-age').value = cat.age_text || '';
             document.getElementById('edit-cat-sex').value = (cat.sex && cat.sex !== '不明') ? cat.sex : '';
             document.getElementById('edit-cat-next-medical').value = cat.next_medical_date || '';
@@ -1642,9 +1745,6 @@
             document.getElementById('edit-cat-target').value = cat.target_amount || 20000;
             document.getElementById('edit-cat-video-url').value = cat.video_url || '';
             document.getElementById('edit-cat-message').value = cat.message || '';
-            document.getElementById('edit-cat-has-video').checked = !!cat.has_video;
-            document.getElementById('edit-cat-is-kitten').checked = !!cat.is_kitten;
-            document.getElementById('edit-cat-is-urgent').checked = !!cat.is_urgent;
             document.getElementById('edit-cat-image-url').value = '';
             document.getElementById('edit-compress-status').innerText = '';
 
@@ -1661,7 +1761,6 @@
 
             const newImg = document.getElementById('edit-cat-image-url').value;
             const videoUrl = document.getElementById('edit-cat-video-url').value;
-            const hasVideoCheck = document.getElementById('edit-cat-has-video').checked;
 
             let editOrgId;
             try {
@@ -1680,9 +1779,7 @@
                 target_amount: parseInt(document.getElementById('edit-cat-target').value) || 20000,
                 video_url: videoUrl,
                 message: document.getElementById('edit-cat-message').value,
-                has_video: hasVideoCheck || !!(videoUrl && videoUrl.trim() !== ""),
-                is_kitten: document.getElementById('edit-cat-is-kitten').checked,
-                is_urgent: document.getElementById('edit-cat-is-urgent').checked,
+                ...categoryFields('edit', videoUrl),
                 sex: document.getElementById('edit-cat-sex').value || null,
                 next_medical_date: document.getElementById('edit-cat-next-medical').value || null,
                 medical_notes: document.getElementById('edit-cat-medical-notes').value || null
@@ -1692,10 +1789,11 @@
                 updateData.image_url = newImg;
             }
 
-            const { error } = await window.supabaseClient
-                .from('cats')
-                .update(updateData)
-                .eq('id', currentSelectedCatId);
+            const { error } = await catWriteWithFallback(withCategories => {
+                const payload = { ...updateData };
+                if (!withCategories) delete payload.categories;
+                return window.supabaseClient.from('cats').update(payload).eq('id', currentSelectedCatId);
+            });
 
             if (error) {
                 showToast("更新エラー: " + error.message, "error");
@@ -1750,12 +1848,12 @@
             }
         };
 
-        window.shareSNS = function(platform) {
-            const cat = catsData.find(c => c.id === currentSelectedCatId);
+        window.shareSNS = function(platform, catId) {
+            const cat = catsData.find(c => c.id === (catId || currentSelectedCatId));
             if (!cat) return;
             const shelterStr = cat.organizations ? `（${cat.organizations.name}）` : '';
             const text = `保護ネコ支援プラットフォーム RescuCatで「${cat.name}」ちゃん${shelterStr}を推し活中！🐾\n#RescuCat #保護猫 #推し活 #里親募集`;
-            const url = window.location.href;
+            const url = window.location.origin + window.location.pathname + '?cat=' + cat.id;
 
             if (platform === 'twitter') {
                 window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, '_blank');
@@ -1792,13 +1890,27 @@
         window.handleCreateUpdate = async function(event) {
             event.preventDefault();
             if (!window.supabaseClient || !currentSelectedCatId) return;
+            const newImageUrl = document.getElementById('update-image-url').value;
             const { error } = await window.supabaseClient.from('cat_updates').insert([{
                 cat_id: currentSelectedCatId,
                 message: document.getElementById('update-message').value,
-                image_url: document.getElementById('update-image-url').value
+                image_url: newImageUrl
             }]);
             if (error) showToast("投稿エラー: " + error.message, "error");
             else {
+                // 写真が追加されたらメイン画像も新しい写真に更新する
+                if (newImageUrl) {
+                    const { error: imgErr } = await window.supabaseClient
+                        .from('cats').update({ image_url: newImageUrl }).eq('id', currentSelectedCatId);
+                    if (!imgErr) {
+                        const cat = catsData.find(c => c.id === currentSelectedCatId);
+                        if (cat) cat.image_url = newImageUrl;
+                        const modalImg = document.getElementById('modalCatImage');
+                        if (modalImg) modalImg.src = newImageUrl;
+                        renderCats(catsData);
+                        renderMyCats();
+                    }
+                }
                 showToast("🎉 近況報告を投稿しました！");
                 document.getElementById('addUpdateForm').reset();
                 await fetchUpdates(currentSelectedCatId);
@@ -1810,7 +1922,9 @@
             if (!window.supabaseClient || !currentSelectedCatId) return;
 
             const cat = catsData.find(c => c.id === currentSelectedCatId);
-
+            // 通知（LINE/メール）は未実装。通知先は organization_id から取得できる:
+            //  - LINE: line_bindings.organization_id -> line_user_id（RLSのためWorker/service role経由）
+            //  - メール: organizations.contact_info、または owner_user_id -> auth.users.email（サーバー側のみ）
             const { error } = await window.supabaseClient.from('adoption_applications').insert([{
                 cat_id: currentSelectedCatId,
                 organization_id: cat ? (cat.organization_id || null) : null,
@@ -1834,7 +1948,7 @@
         async function fetchApplications() {
             const listEl = document.getElementById('volunteerApplicationsList');
             const badgeEl = document.getElementById('appCountBadge');
-            if (!window.supabaseClient) return;
+            if (!listEl || !badgeEl || !window.supabaseClient) return; // 受信箱UI廃止後は未使用
 
             const { data, error } = await window.supabaseClient
                 .from('adoption_applications')
@@ -1894,7 +2008,7 @@
         async function fetchVolunteerPrivateMessages() {
             const listEl = document.getElementById('volunteerPrivMsgList');
             const badgeEl = document.getElementById('privMsgCountBadge');
-            if (!listEl || !window.supabaseClient) return;
+            if (!listEl || !badgeEl || !window.supabaseClient) return; // 受信箱UI廃止後は未使用
 
             const { data: { user } } = await window.supabaseClient.auth.getUser();
             if (!user) return;
@@ -1994,49 +2108,50 @@
         async function fetchNews() {
             const listEl = document.getElementById('newsList');
             if (!window.supabaseClient) return;
-            
-            const { data: { user } } = await window.supabaseClient.auth.getUser();
-
             const { data, error } = await window.supabaseClient.from('news_posts').select('*, organizations ( name )').order('created_at', { ascending: false });
             if (error) {
                 listEl.innerHTML = '<p class="text-xs text-rose-500 text-center py-2">お知らせの読み込みに失敗しました</p>';
                 return;
             }
-            const news = data || [];
-            if (news.length === 0) {
-                listEl.innerHTML = '<p class="text-xs text-stone-400 text-center py-4">現在, お知らせはありません 🐾</p>';
+            newsData = data || [];
+            renderNews();
+        }
+        function renderNews() {
+            const listEl = document.getElementById('newsList');
+            if (!listEl) return;
+            if (!newsData.length) {
+                listEl.innerHTML = '<p class="text-xs text-stone-400 text-center py-4">現在、お知らせはありません 🐾</p>';
                 return;
             }
-            listEl.innerHTML = '';
-            news.forEach(item => {
+            const visible = newsShowAll ? newsData : newsData.slice(0, 5);
+            listEl.innerHTML = visible.map(item => {
                 const dateStr = new Date(item.created_at).toLocaleDateString('ja-JP');
-                const shelterName = item.organizations ? `🏠 ${item.organizations.name}` : '';
-
-                const deleteBtnHtml = user ? `
-                    <button onclick="deleteNewsPost('${item.id}')" class="text-[11px] bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-bold px-2.5 py-1 rounded-lg transition">
-                        🗑️ 削除
+                const shelterName = item.organizations ? `🏠 ${escapeHtml(item.organizations.name)}` : '';
+                const canDelete = currentUser && (isAdminUser || item.author_id === currentUser.id);
+                return `
+                <div class="border border-stone-200 rounded-xl bg-stone-50/50 text-xs">
+                    <button type="button" onclick="toggleNewsItem('${item.id}')" class="w-full flex justify-between items-center gap-2 p-3 text-left">
+                        <span class="flex items-center gap-2 flex-wrap min-w-0">
+                            <span class="bg-amber-100 text-amber-900 font-bold px-2 py-0.5 rounded-md text-[10px] whitespace-nowrap">${escapeHtml(item.category || 'お知らせ')}</span>
+                            ${shelterName ? `<span class="bg-stone-200 text-stone-700 font-bold px-2 py-0.5 rounded-md text-[10px] whitespace-nowrap">${shelterName}</span>` : ''}
+                            <span class="font-bold text-sm text-stone-800">${escapeHtml(item.title)}</span>
+                        </span>
+                        <span class="text-[10px] text-stone-400 whitespace-nowrap">${dateStr} ▾</span>
                     </button>
-                ` : '';
-
-                listEl.innerHTML += `
-                    <div class="border border-stone-200 rounded-xl p-4 bg-stone-50/50 space-y-2 text-xs">
-                        <div class="flex justify-between items-center border-b pb-1.5 flex-wrap gap-1">
-                            <div class="flex items-center gap-2 flex-wrap">
-                                <span class="bg-amber-100 text-amber-900 font-bold px-2 py-0.5 rounded-md text-[10px] whitespace-nowrap">${item.category || 'お知らせ'}</span>
-                                ${shelterName ? `<span class="bg-stone-200 text-stone-700 font-bold px-2 py-0.5 rounded-md text-[10px] whitespace-nowrap">${shelterName}</span>` : ''}
-                                <h4 class="font-bold text-sm text-stone-800">${item.title}</h4>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <span class="text-[10px] text-stone-400 whitespace-nowrap">${dateStr}</span>
-                                ${deleteBtnHtml}
-                            </div>
-                        </div>
-                        <p class="text-stone-700 leading-relaxed whitespace-pre-wrap">${item.content}</p>
-                        ${item.image_url ? `<img src="${item.image_url}" class="rounded-lg max-h-56 object-cover mt-2 w-full md:w-auto">` : ''}
+                    <div id="news-body-${item.id}" class="hidden px-4 pb-4 space-y-2">
+                        <p class="text-stone-700 leading-relaxed whitespace-pre-wrap">${escapeHtml(item.content)}</p>
+                        ${item.image_url ? `<img src="${escapeHtml(item.image_url)}" class="rounded-lg max-h-56 object-cover mt-2 w-full md:w-auto">` : ''}
+                        ${canDelete ? `<div class="text-right"><button onclick="deleteNewsPost('${item.id}')" class="text-[11px] bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-bold px-2.5 py-1 rounded-lg transition">🗑️ 削除</button></div>` : ''}
                     </div>
-                `;
-            });
+                </div>`;
+            }).join('') + (newsData.length > 5 ? `
+                <button type="button" onclick="toggleNewsShowAll()" class="w-full bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold py-2 rounded-xl text-xs transition">${newsShowAll ? '閉じる' : 'もっと見る（全' + newsData.length + '件）'}</button>` : '');
         }
+        window.toggleNewsItem = function(id) {
+            const el = document.getElementById('news-body-' + id);
+            if (el) el.classList.toggle('hidden');
+        };
+        window.toggleNewsShowAll = function() { newsShowAll = !newsShowAll; renderNews(); };
 
         window.toggleNewsForm = function() {
             const form = document.getElementById('newsForm');
@@ -2052,9 +2167,13 @@
 
             const { data: { user } } = await window.supabaseClient.auth.getUser();
 
+            // 団体選択は運営(admin)のみ。他団体は自団体固定。
+            const newsOrgId = isAdminUser
+                ? (document.getElementById('news-shelter').value || null)
+                : (myOrg ? myOrg.id : null);
             const { error } = await window.supabaseClient.from('news_posts').insert([{
                 title: document.getElementById('news-title').value,
-                organization_id: document.getElementById('news-shelter').value || null,
+                organization_id: newsOrgId,
                 category: document.getElementById('news-category').value,
                 content: document.getElementById('news-content').value,
                 image_url: document.getElementById('news-image-url').value,
@@ -2130,10 +2249,11 @@ document.getElementById('globalProgressBar').style.width = Math.min(100, Math.ro
 }
 
 function updateDashboardStats() {
-document.getElementById('dashCatCount').innerText = catsData.length + '頭';
-document.getElementById('dashTotalAmount').innerText = catsData.reduce((sum, c) => sum + (c.current_amount || 0), 0).toLocaleString() + '円';
-document.getElementById('dashAdoptedCount').innerText = catsData.filter(c => c.status === 'adopted').length + '匹';
-document.getElementById('dashUrgentCount').innerText = catsData.filter(c => c.is_urgent).length + '件';
+const target = (currentUser && (myOrg || isAdminUser)) ? myCats() : catsData;
+document.getElementById('dashCatCount').innerText = target.length + '頭';
+document.getElementById('dashTotalAmount').innerText = target.reduce((sum, c) => sum + (c.current_amount || 0), 0).toLocaleString() + '円';
+document.getElementById('dashAdoptedCount').innerText = target.filter(c => c.status === 'adopted' || c.status === 'graduated').length + '匹';
+document.getElementById('dashUrgentCount').innerText = target.filter(c => c.is_urgent).length + '件';
 }
 
 function toggleFav(id) {
@@ -2179,31 +2299,25 @@ const form = document.getElementById('auth-section');
 form.style.display = (form.style.display === 'none' || form.style.display === '')? 'block': 'none';
 };
 
-window.switchAuthTab = function(mode) {
-const loginForm = document.getElementById('login-form-container');
-const signupForm = document.getElementById('signup-form-container');
-if (mode === 'login') {
-loginForm.style.display = 'block';
-signupForm.style.display = 'none';
-} else {
-loginForm.style.display = 'none';
-signupForm.style.display = 'block';
-}
+window.goCommonLogin = function() {
+window.location.href = 'https://nyanstagram.pages.dev/login.html?back=' + encodeURIComponent('https://rescue-cat-app.pages.dev/');
 };
+window.switchAuthTab = function() { goCommonLogin(); };
+/* 共通ログインページから戻ったときのハッシュトークンでセッション確立 */
+async function pickupCommonLoginSession() {
+if (!window.supabaseClient || !window.location.hash.includes('access_token=')) return;
+const h = new URLSearchParams(window.location.hash.slice(1));
+const accessToken = h.get('access_token');
+const refreshToken = h.get('refresh_token');
+if (!accessToken || !refreshToken) return;
+const { error } = await window.supabaseClient.auth.setSession({ access_token: accessToken, refresh_token: refreshToken });
+if (!error) {
+history.replaceState({}, document.title, window.location.pathname + window.location.search);
+showToast('ログインしました！🐾');
+}
+}
 
-window.handleLogin = async function() {
-if (!window.supabaseClient) return;
-const { error} = await window.supabaseClient.auth.signInWithPassword({
-email: document.getElementById('login-email').value,
-password: document.getElementById('login-password').value
-});
-if (error) {
-showToast('ログイン失敗: ' + error.message, "error");
-} else {
-showToast('ログイン成功しました！🐾');
-checkUserSession();
-}
-};
+window.handleLogin = function() { goCommonLogin(); };
 
 async function setupRealtimeListeners() {
 if (!window.supabaseClient) return;
@@ -2247,19 +2361,7 @@ fetchApplications();
 .subscribe();
 }
 
-window.handleSignUp = async function() {
-if (!window.supabaseClient) return;
-const { error} = await window.supabaseClient.auth.signUp({
-email: document.getElementById('signup-email').value,
-password: document.getElementById('signup-password').value
-});
-if (error) {
-showToast('新規登録失敗: ' + error.message, "error");
-} else {
-showToast('新規登録が完了しました！');
-checkUserSession();
-}
-};
+window.handleSignUp = function() { goCommonLogin(); };
 
 window.handleLogout = async function() {
 await window.supabaseClient.auth.signOut();
@@ -2267,29 +2369,13 @@ showToast('ログアウトしました');
 checkUserSession();
 };
 
-window.handleForgotPassword = async function() {
-if (!window.supabaseClient) return;
-const email = document.getElementById('login-email').value.trim();
-if (!email) {
-showToast('先にメールアドレスを入力してください', "error");
-return;
-}
-const { error } = await window.supabaseClient.auth.resetPasswordForEmail(email, {
-redirectTo: window.location.origin + '/'
-});
-if (error) {
-showToast('リセットメール送信失敗: ' + error.message, "error");
-} else {
-showToast('パスワード再設定用のメールを送信しました📩');
-}
-};
+window.handleForgotPassword = function() { goCommonLogin(); };
 
 window.showResetPasswordForm = function() {
 const section = document.getElementById('auth-section');
 if (!section) return;
 section.style.display = 'block';
 document.getElementById('login-form-container').style.display = 'none';
-document.getElementById('signup-form-container').style.display = 'none';
 document.getElementById('logout-section').style.display = 'none';
 document.getElementById('reset-password-container').style.display = 'block';
 section.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -2312,7 +2398,7 @@ window.location.href = window.location.origin + '/';
 if (window.supabaseClient) {
 window.supabaseClient.auth.onAuthStateChange((event) => {
 if (event === 'PASSWORD_RECOVERY') showResetPasswordForm();
-if (event === 'SIGNED_IN') loadOrganizations();
+if (event === 'SIGNED_IN') { loadOrganizations(); checkUserSession(); }
 });
 if (window.location.hash.includes('type=recovery')) showResetPasswordForm();
 }
@@ -2337,6 +2423,11 @@ btnElement.classList.add('active');
 
 window.openTipModal = function(id) {
 currentSelectedCatId = id;
+const cat = catsData.find(c => c.id === id);
+const img = document.getElementById('tipCatImage');
+const name = document.getElementById('tipCatName');
+if (img) img.src = cat ? (cat.image_url || NO_IMAGE_PLACEHOLDER) : NO_IMAGE_PLACEHOLDER;
+if (name) name.textContent = cat ? cat.name + ' を応援する' : '';
 document.getElementById('tipModal').classList.remove('hidden');
 };
 
@@ -2405,13 +2496,15 @@ document.getElementById('admin-add-cat-section').classList.toggle('hidden',!sess
 document.getElementById('volunteerDashboard').classList.toggle('hidden',!session);
 document.getElementById('addNewsBtn').classList.toggle('hidden',!session);
 document.getElementById('login-form-container').style.display = session? 'none': 'block';
-document.getElementById('signup-form-container').style.display = 'none';
 document.getElementById('logout-section').style.display = session? 'block': 'none';
-
+currentUser = session ? session.user : null;
 if (session) {
-fetchApplications();
-fetchVolunteerPrivateMessages();
-setupRealtimeListeners();
+await loadOrganizations();
+renderMyCats();
+updateDashboardStats();
+} else {
+myOrg = null;
+isAdminUser = false;
 }
 }
 
@@ -2444,6 +2537,8 @@ showToast("削除エラー: " + error.message, "error");
 } else {
 showToast("🗑️ ネコちゃんの情報を削除しました。");
 closeModal('updatesModal');
+const menu = document.getElementById('myCatMenu');
+if (menu) menu.classList.add('hidden');
 await fetchCats();
 }
 };
@@ -2479,7 +2574,9 @@ filterCats('all');
 }
 window.addEventListener('DOMContentLoaded', handleCatDeepLink);
 
-window.addEventListener('DOMContentLoaded', () => {
+window.addEventListener('DOMContentLoaded', async () => {
+await pickupCommonLoginSession();
+renderCategoryChips('create');
 checkUserSession();
 loadOrganizations();
 fetchCats();
@@ -2510,28 +2607,9 @@ fetchNews();
 }
 };
 
-window.switchDashboardTab = function(tab) {
-const appList = document.getElementById('volunteerApplicationsList');
-const msgList = document.getElementById('volunteerPrivMsgList');
-const btnApp = document.getElementById('dashTabAppBtn');
-const btnMsg = document.getElementById('dashTabMsgBtn');
-
-if (tab === 'applications') {
-appList.classList.remove('hidden');
-msgList.classList.add('hidden');
-btnApp.className = "font-extrabold text-white bg-white/20 px-3 py-1 rounded-lg transition whitespace-nowrap";
-btnMsg.className = "font-bold text-white/70 hover:text-white px-3 py-1 rounded-lg transition whitespace-nowrap";
-} else {
-appList.classList.add('hidden');
-msgList.classList.remove('hidden');
-btnMsg.className = "font-extrabold text-white bg-white/20 px-3 py-1 rounded-lg transition whitespace-nowrap";
-btnApp.className = "font-bold text-white/70 hover:text-white px-3 py-1 rounded-lg transition whitespace-nowrap";
-}
-};
-
+window.switchDashboardTab = function() { /* 受信箱UIは廃止 */ };
 window.refreshDashboardData = function() {
-fetchApplications();
-fetchVolunteerPrivateMessages();
+fetchCats();
 showToast("ダッシュボードのデータを更新しました！");
 };
 </script>
