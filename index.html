@@ -1538,7 +1538,7 @@
                         <div class="p-4 pt-0 space-y-2">
                             <div class="flex gap-2">
                                 <button onclick="openUpdatesModal('${cat.id}', 'updates')" class="flex-1 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold py-2 rounded-xl text-xs transition">📖 近況報告</button>
-                                <button onclick="openUpdatesModal('${cat.id}', 'apply')" class="flex-1 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold py-2 rounded-xl text-xs transition">🏠 里親応募</button>
+                                ${(cat.status==='recruiting'||(cat.categories||[]).includes('里親募集中'))?`<button onclick="openUpdatesModal('${cat.id}', 'apply')" class="flex-1 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold py-2 rounded-xl text-xs transition">🏠 里親応募</button>`:''}
                                 <button onclick="openUpdatesModal('${cat.id}', 'message')" class="flex-1 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-bold py-2 rounded-xl text-xs transition">💬 掲示板</button>
                             </div>
                             <div class="flex items-center gap-1.5 text-xs">
