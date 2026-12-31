@@ -128,21 +128,21 @@
     border-radius:22px;overflow:hidden;box-shadow:var(--shadow);color:var(--ink);
     transition:transform .18s ease}
   .cat-card:hover{transform:translateY(-3px)}
-  .cat-card .ph{position:relative;aspect-ratio:4/4.6;overflow:hidden}
+  .cat-card{display:block;width:100%}.cat-card .ph{display:block;position:relative;aspect-ratio:4/4.6;overflow:hidden;background:var(--peach)}
   @media(min-width:760px){.cat-card .ph{aspect-ratio:4/4.2}}
-  .cat-card .ph img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+  .cat-card .ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 25%}
   .no-photo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
     background:var(--peach);color:var(--muted);font-weight:900;height:100%;font-size:.85rem}
   .no-photo .paw{font-size:2.7rem;line-height:1}
   .sheet-ph .no-photo{position:absolute;inset:0}
-  .card-org{color:var(--muted);font-size:.78rem;font-weight:700;margin-top:3px}
+  .card-org{display:block;color:var(--muted);font-size:.78rem;font-weight:700;margin-top:3px}
   .new-badge,.demo-badge{position:absolute;top:12px;left:10px;z-index:2;background:var(--accent);color:#fff;
     font-size:.7rem;font-weight:900;border-radius:999px;padding:5px 10px}
   .demo-badge{background:var(--ink);color:var(--bg)}
-  .card-body{padding:13px 15px 15px}
-  .card-name{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:1.3rem;line-height:1.2}
+  .card-body{display:block;padding:13px 15px 15px}
+  .card-name{display:block;font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:1.3rem;line-height:1.2}
   .card-name small{font-family:"Noto Sans JP",sans-serif;font-weight:700;font-size:.78rem;color:var(--muted);margin-left:7px}
-  .card-trait{color:var(--muted);font-size:.88rem;font-weight:500;margin:5px 0 10px;min-height:2.6em}
+  .card-trait{display:block;color:var(--muted);font-size:.88rem;font-weight:500;margin:5px 0 10px;min-height:2.6em}
   .card-hearts{display:inline-flex;align-items:center;gap:6px;font-weight:900;color:var(--accent-dark);
     background:var(--chip);border-radius:999px;padding:6px 13px;font-size:.95rem}
   @media (prefers-color-scheme: dark){.card-hearts{color:#ff8a70}}
@@ -256,7 +256,7 @@
   #faqFoot a{color:#1d4ed8;text-decoration:underline;font-weight:900}
   @media (prefers-color-scheme: dark){#faqFoot a{color:#93c5fd}}
   /* ステータスは画像の中に小さく */
-  .status-badge{position:absolute;left:10px;bottom:10px;z-index:2;background:rgba(20,12,6,.62);color:#fff;
+  .status-badge{position:absolute;left:10px;bottom:10px;z-index:2;white-space:nowrap;writing-mode:horizontal-tb;background:rgba(20,12,6,.62);color:#fff;
     font-size:.7rem;font-weight:900;border-radius:999px;padding:5px 11px;backdrop-filter:blur(3px)}
   .status-badge.trial{background:var(--gold);color:#4a2c00}
   .status-badge.decided{background:#2e8b57;color:#fff}
@@ -464,7 +464,7 @@
     .hero img.cover,.cat-card,.btn-heart,.toast{transition:none}
     .burst{animation:none;opacity:0}
   }
-</style><style>.app-item,.admin-item{border:1px solid var(--line,#f3e2c7);border-radius:14px;padding:12px;margin:10px 0;background:var(--card,#fff)}.a-meta{color:#a8a29e;font-size:12px}.a-msg{white-space:pre-wrap;background:#fff7ed;border-radius:10px;padding:8px}.a-status{margin-top:8px;padding:8px;border-radius:10px;font-weight:700}.member-bar{display:none}.member-bar[style*="display: block"],.member-bar:not([style]){display:flex}dialog::backdrop{background:rgba(41,32,24,.45)}.btn-main.liked,.btn-heart.liked{filter:saturate(1.4)}</style>
+</style><style>.app-item,.admin-item{border:1px solid var(--line,#f3e2c7);border-radius:14px;padding:12px;margin:10px 0;background:var(--card,#fff)}.a-meta{color:#a8a29e;font-size:12px}.a-msg{white-space:pre-wrap;background:#fff7ed;border-radius:10px;padding:8px}.a-status{margin-top:8px;padding:8px;border-radius:10px;font-weight:700}.member-bar{display:none}.member-bar.show{display:block}dialog::backdrop{background:rgba(41,32,24,.45)}.btn-main.liked,.btn-heart.liked{filter:saturate(1.4)}</style>
 </head>
 <body>
 
@@ -497,7 +497,7 @@
 <main class="wrap">
 
   <!-- ログインした人だけ見える場所 -->
-  <div class="member-bar" id="memberBar">
+  <div class="member-bar" id="memberBar" hidden>
     <div class="hello">おかえりなさい 🐾
       <small id="memberOrg">ログイン中</small>
     </div>
@@ -1065,7 +1065,7 @@ async function loadOrgsAndUser(){
 }
 function renderMember(){
  var bar=$('memberBar');var logged=!!currentUser;
- bar.classList.toggle('show',logged);bar.style.display='';
+ bar.classList.toggle('show',logged);bar.hidden=!logged;bar.style.display=logged?'block':'none';
  $('loginBtn').textContent=logged?'ログイン中':'ログイン';
  var label=myOrg?myOrg.name+'としてログイン中':(isAdmin?'運営としてログイン中':'ログイン中（団体未登録）');
  $('memberOrg').textContent=label;$('adminOrg').textContent=label;
@@ -1115,7 +1115,7 @@ function renderGrid(){
  list.forEach(function(cat){
   var card=document.createElement('button');card.type='button';card.className='cat-card';
   var st=statusLabel(cat);
-  card.innerHTML='<span class="ph">'+(cat.image_url?'<img src="'+esc(mainPhoto(cat))+'" alt="'+esc(cat.name)+'">':'<span class="no-ph">🐾<small>写真はこれから</small></span>')+'<span class="status-badge '+statusClass(st)+'">'+esc(st)+'</span></span><span class="card-body"><span class="card-name">'+esc(cat.name)+'</span><span class="card-org">🏠 '+esc(orgName(cat))+'</span>'+(coverLine(cat)?'<span class="card-trait">'+esc(coverLine(cat))+'</span>':'')+'<span class="card-hearts">❤️ '+fmt(heartCount(cat))+'</span></span>';
+  var meta=[cat.sex==='オス'?'♂':cat.sex==='メス'?'♀':cat.sex,cat.age_text].filter(Boolean).join(' ・ ');var trait=coverLine(cat)||cat.message||cat.personality||'紹介文はまだありません';card.innerHTML='<span class="ph">'+(cat.image_url?'<img src="'+esc(mainPhoto(cat))+'" alt="'+esc(cat.name)+'">':'<span class="no-photo"><span class="paw">🐾</span>写真はこれから</span>')+'<span class="status-badge '+statusClass(st)+'">'+esc(st)+'</span></span><span class="card-body"><span class="card-name">'+esc(cat.name)+(meta?'<small>'+esc(meta)+'</small>':'')+'</span><span class="card-org">🏠 '+esc(orgName(cat))+'</span><span class="card-trait">'+esc(trait)+'</span><span class="card-hearts">❤️ '+fmt(heartCount(cat))+'</span></span>';
   card.onclick=function(){openSheet(cat);};
   grid.appendChild(card);
  });
@@ -1445,5 +1445,5 @@ $('faqClose').onclick=function(){$('faqPanel').classList.remove('open');};
 
 </script>
 <!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ad4164666c924b4dbcd6cfae119015f1"}'></script><!-- Cloudflare Pages Analytics -->
-</body>
+<!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ad4164666c924b4dbcd6cfae119015f1"}'></script><!-- Cloudflare Pages Analytics --></body>
 </html>
