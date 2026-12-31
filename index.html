@@ -1024,6 +1024,7 @@ var toastTimer=null;
 function toast(msg){var t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show');},3200);}
 var CATS=[],UPDATES=[],currentUser=null,myOrg=null,isAdmin=false,orgsData=[];
 var favorites=[];try{favorites=JSON.parse(localStorage.getItem('rescue_cat_favorites')||'[]');}catch(e){favorites=[];}
+var heartDelta={},heartRpcDone={},heartLastTap={};
 var activeCategory='すべて',heroCatId=null,sheetCat=null,heroTimer=null;
 var editCatId=null,editPhotos=[],editCatsSel=new Set(),editSex='',editStatus='recruiting',pickerMode='edit';
 var supportAmount=1000,supportCat=null,adoptCat=null,historyShowAll=false,appsCache=[];
@@ -1034,7 +1035,7 @@ function statusLabel(cat){return STATUS[statusKey(cat)]||'里親募集中';}
 function statusClass(st){return st==='トライアル中'?'trial':st==='譲渡決定'?'decided':st==='卒業'?'graduated':'';}
 function catLabels(cat){var out=[];(cat.categories||[]).forEach(function(k){if(['recruiting','trial','adopted','graduated','oshi'].indexOf(k)>=0)return;out.push(CAT_LABEL[k]||k);});if(cat.is_kitten&&out.indexOf('子ネコ')<0)out.push('子ネコ');if(cat.is_urgent&&out.indexOf('緊急支援')<0)out.push('緊急支援');if(cat.sex)out.push(cat.sex);if(cat.color_pattern)out.push(cat.color_pattern);return out.filter(function(v,i,a){return a.indexOf(v)===i;});}
 function coverLine(cat){return cat.cover_line||'';}
-function heartCount(cat){return Number(cat.heart_count||0)+(favorites.indexOf(cat.id)>=0&&!cat._heartSynced?0:0);}
+function heartCount(cat){var base=Number(cat.heart_count||0);var d=heartDelta[cat.id]||0;if(!d&&isFav(cat.id)&&base===0)d=1;return Math.max(0,base+d);}
 function isFav(id){return favorites.indexOf(id)>=0;}
 function photosOf(cat){var list=[];UPDATES.filter(function(u){return u.cat_id===cat.id&&u.image_url;}).sort(function(a,b){return new Date(b.created_at)-new Date(a.created_at);}).forEach(function(u){if(list.indexOf(u.image_url)<0)list.push({url:u.image_url,date:u.created_at});});if(cat.image_url&&!list.some(function(p){return p.url===cat.image_url;}))list.push({url:cat.image_url,date:cat.created_at});return list;}
 function mainPhoto(cat){var p=photosOf(cat);return p.length?p[0].url:NO_PHOTO;}
@@ -1048,6 +1049,7 @@ async function loadCats(){
  var res=await sb.from('cats').select('*, organizations ( name, slug, owner_user_id )').order('created_at',{ascending:false});
  if(res.error){$('grid').innerHTML='<p class="grid-empty">データの読み込みに失敗しました。少し待って再読み込みしてください。</p>';return;}
  CATS=(res.data||[]).filter(function(c){return c.is_public!==false&&c.status!=='hidden';});
+ CATS.forEach(function(c){if(heartRpcDone[c.id]){delete heartDelta[c.id];delete heartRpcDone[c.id];}});
  var up=await sb.from('cat_updates').select('*').order('created_at',{ascending:false});
  UPDATES=up.error?[]:(up.data||[]);
  renderAll();
@@ -1097,13 +1099,20 @@ $('heroNext').onclick=function(){heroAdvance();restartHero();};
 $('heroDetail').onclick=function(){var c=heroCat();if(c)openSheet(c);};
 $('heroHeart').onclick=function(){var c=heroCat();if(c)toggleFav(c);};
 async function toggleFav(cat){
+ var now=Date.now();if(heartLastTap[cat.id]&&now-heartLastTap[cat.id]<400)return;heartLastTap[cat.id]=now;
  var adding=!isFav(cat.id);
  if(adding)favorites.push(cat.id);else favorites=favorites.filter(function(id){return id!==cat.id;});
  localStorage.setItem('rescue_cat_favorites',JSON.stringify(favorites));
- cat.heart_count=Math.max(0,Number(cat.heart_count||0)+(adding?1:-1));
- renderHero(false);renderGrid();if(sheetCat&&sheetCat.id===cat.id)fillSheet(cat);
- if(sb){var r=await sb.rpc('toggle_cat_heart',{target_cat_id:cat.id,delta:adding?1:-1});if(r.error){/* SQL未実行時はこの端末の推しとして保持 */}}
+ /* 1回押した瞬間に表示へ反映する。DBの再取得が古い数を返しても上書きされないよう差分で持つ */
+ var shownBefore=heartCount(cat);
+ heartDelta[cat.id]=(heartDelta[cat.id]||0)+(adding?1:-1);
+ if(heartCount(cat)===shownBefore)heartDelta[cat.id]+=(adding?1:-1);
+ delete heartRpcDone[cat.id];
+ var live=byId(cat.id)||cat;
+ if(sheetCat&&sheetCat.id===cat.id){$('sheetHeart').innerHTML='❤️ この子を推す（'+fmt(heartCount(live))+')';$('sheetHeart').classList.toggle('liked',adding);}
+ renderHero(false);renderGrid();if(sheetCat&&sheetCat.id===cat.id)fillSheet(live);
  toast(adding?cat.name+'を推しました❤️':cat.name+'の推しを外しました');
+ if(sb){var r=await sb.rpc('toggle_cat_heart',{target_cat_id:cat.id,delta:adding?1:-1});if(!r.error)heartRpcDone[cat.id]=true;}
 }
 /* ---------- grid / filter ---------- */
 function allCategories(){var set=['すべて','里親募集中','子ネコ','オス','メス'];CATS.forEach(function(c){catLabels(c).forEach(function(l){if(set.indexOf(l)<0)set.push(l);});});return set;}
