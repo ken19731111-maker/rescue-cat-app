@@ -1011,7 +1011,7 @@
 var SUPABASE_URL='https://fknneasutspaonhvmsae.supabase.co';
 var SUPABASE_ANON_KEY='sb_publishable_bXjpXwx8EY2PBn3E6FqT8A_3s18sjFJ';
 var sb=null;
-try{ sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY); }catch(e){ console.error(e); }
+try{ sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{detectSessionInUrl:false}}); }catch(e){ console.error(e); }
 var STRIPE_LINKS={500:'https://buy.stripe.com/00wdRbetL8rvceL8Nvcs801',1000:'https://buy.stripe.com/fZu5kF99rePTgv11l3cs800',3000:'https://buy.stripe.com/eVqcN70CVbDH1A7bZHcs802'};
 var NO_PHOTO='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600"><rect width="800" height="600" fill="#fdf3e3"/><text x="400" y="280" font-size="120" text-anchor="middle">🐾</text><text x="400" y="390" font-size="44" font-weight="bold" fill="#92400e" text-anchor="middle" font-family="sans-serif">写真はこれから</text></svg>');
 var STATUS={recruiting:'里親募集中',trial:'トライアル中',adopted:'譲渡決定',graduated:'卒業',oshi:'里親募集中',hidden:'非公開'};
@@ -1209,7 +1209,17 @@ $('logoutBtn').onclick=async function(){if(sb)await sb.auth.signOut();currentUse
 async function pickupSession(){
  if(!sb||location.hash.indexOf('access_token=')<0)return;
  var h=new URLSearchParams(location.hash.slice(1));
- if(h.get('access_token')&&h.get('refresh_token')){try{var r=await Promise.race([sb.auth.setSession({access_token:h.get('access_token'),refresh_token:h.get('refresh_token')}),new Promise(function(res){setTimeout(function(){res({error:true});},8000);})]);history.replaceState({},document.title,location.pathname+location.search);if(r&&!r.error)toast('ログインしました！🐾');}catch(e){history.replaceState({},document.title,location.pathname+location.search);}}
+ var at=h.get('access_token'),rt=h.get('refresh_token');
+ if(!at||!rt)return;
+ try{
+  var r=await Promise.race([sb.auth.setSession({access_token:at,refresh_token:rt}),new Promise(function(res){setTimeout(function(){res({error:true});},8000);})]);
+  if(!r||r.error||!r.data||!r.data.session){
+   var r2=await Promise.race([sb.auth.refreshSession({refresh_token:rt}),new Promise(function(res){setTimeout(function(){res({error:true});},8000);})]);
+   r=r2;
+  }
+  history.replaceState({},document.title,location.pathname+location.search);
+  if(r&&!r.error&&r.data&&r.data.session)toast('ログインしました！🐾');
+ }catch(e){history.replaceState({},document.title,location.pathname+location.search);}
 }
 /* ---------- admin menu / history ---------- */
 function historyItems(){
@@ -1445,5 +1455,5 @@ $('faqClose').onclick=function(){$('faqPanel').classList.remove('open');};
 
 </script>
 <!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ad4164666c924b4dbcd6cfae119015f1"}'></script><!-- Cloudflare Pages Analytics -->
-<!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ad4164666c924b4dbcd6cfae119015f1"}'></script><!-- Cloudflare Pages Analytics --></body>
+<!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ad4164666c924b4dbcd6cfae119015f1"}'></script><!-- Cloudflare Pages Analytics --><!-- Cloudflare Pages Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ad4164666c924b4dbcd6cfae119015f1"}'></script><!-- Cloudflare Pages Analytics --></body>
 </html>
